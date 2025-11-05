@@ -6,7 +6,7 @@
 /*   By: mpedraza <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 17:17:44 by mpedraza          #+#    #+#             */
-/*   Updated: 2025/11/05 17:19:28 by mpedraza         ###   ########.fr       */
+/*   Updated: 2025/11/05 18:50:59 by mpedraza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,11 @@ void	ft_is_negative(int n)
 {
 	if (n < 0)
 	{
-		ft_putchar("N");
+		ft_putchar('N');
 	}
 	else
 	{
-		ft_putchar("P");
+		ft_putchar('P');
 	}
 }
 /*
@@ -28,7 +28,7 @@ int	main(void)
 {
 	int	n;
 
-	n = -1;
+	n = 100;
 	ft_is_negative(n);
 	return(0);
 }
