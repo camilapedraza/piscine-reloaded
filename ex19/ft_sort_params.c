@@ -6,12 +6,12 @@
 /*   By: mpedraza <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 18:25:05 by mpedraza          #+#    #+#             */
-/*   Updated: 2025/11/05 18:27:52 by mpedraza         ###   ########.fr       */
+/*   Updated: 2025/11/05 18:41:32 by mpedraza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 void	ft_putchar(char c);
-int	ft_strcmp(char *s1, char *s2);
+int		ft_strcmp(char *s1, char *s2);
 
 void	ft_sort_params(int argc, char **argv)
 {
