@@ -5,31 +5,37 @@
 #                                                     +:+ +:+         +:+      #
 #    By: mpedraza <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/11/06 13:02:03 by mpedraza          #+#    #+#              #
-#    Updated: 2025/11/06 13:30:45 by mpedraza         ###   ########.fr        #
+#    Created: 2025/11/06 18:14:35 by mpedraza          #+#    #+#              #
+#    Updated: 2025/11/06 21:07:06 by mpedraza         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-# print all commands it is running
-# no unnecessary commands are run
-# lib must be at the root of the exercise
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror
+CPPFLAGS = -I$(INC_DIR)
+NAME = libft.a
+SRC_DIR = srcs
+FTS = ft_putchar ft_putstr ft_strcmp ft_strlen ft_swap
+SRCS = $(FTS:%=$(SRC_DIR)/%.c)
+OBJS = $(SRCS:.c=.o)
+INC_DIR = includes
 
-CC=cc
-CFLAGS= -Wall -Wextra -Werror
-SRC=srcs/
-INC=-I includes/
+all: $(NAME)
 
-all: libft.a
+$(NAME): $(OBJS)
+	ar rcs $@ $^
 
-# should handle ft_putchar,ft_putstr, ft_strcmp, ft_strlen and ft_swap
-libft.a:
+%.o: %.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-#should be a make fclean followed by a make all
-re:
+clean: 
+	$(RM) $(OBJS)
 
-# clean should remove all temporary generated files
-clean:
-	rm -f target_1 target_2
+fclean: clean
+	$(RM) $(NAME)
 
-# fclean should be clean + removing the binary generated with make all
-fclean:
+re: fclean all
+
+.PHONY: all clean fclean re
+
+
