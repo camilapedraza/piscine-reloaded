@@ -6,7 +6,7 @@
 /*   By: mpedraza <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:50:36 by mpedraza          #+#    #+#             */
-/*   Updated: 2025/11/07 22:27:54 by mpedraza         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:37:16 by mpedraza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,15 @@
 
 int	read_file(int file)
 {
-	char	buf[8192];
-	ssize_t len;
+	char		buf[8192];
+	ssize_t		len;
 
-	while ((len = read(file, &buf, 8192)) > 0)
+	len = read(file, &buf, 8192);
+	while (len > 0)
+	{
 		write(STDOUT_FILENO, &buf, len);
+		len = read(file, &buf, 8192);
+	}
 	return (len);
 }
 
