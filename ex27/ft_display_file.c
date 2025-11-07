@@ -6,7 +6,7 @@
 /*   By: mpedraza <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:50:36 by mpedraza          #+#    #+#             */
-/*   Updated: 2025/11/07 21:54:00 by mpedraza         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:27:54 by mpedraza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	read_file(int file)
 int	main(int ac, char **av)
 {
 	int	file;
-	int	read;
+	int	read_status;
 
 	if (ac == 2)
 	{
@@ -36,9 +36,9 @@ int	main(int ac, char **av)
 			write(STDERR_FILENO, "Cannot read file.\n", 18);
 		else
 		{
-			read = read_file(file);
+			read_status = read_file(file);
 			close(file);
-			if (read == 0)
+			if (read_status == 0)
 				return (0);
 			else
 				write(STDERR_FILENO, "Cannot read file.\n", 18);
