@@ -6,7 +6,7 @@
 /*   By: mpedraza <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 17:50:36 by mpedraza          #+#    #+#             */
-/*   Updated: 2025/11/07 19:30:11 by mpedraza         ###   ########.fr       */
+/*   Updated: 2025/11/07 21:54:00 by mpedraza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,12 @@
 
 int	read_file(int file)
 {
-	char	ch;
+	char	buf[8192];
+	ssize_t len;
 
-	while (read(file, &ch, 1) > 0)
-		write(1, &ch, 1);
-	return (read(file, &ch, 1));
+	while ((len = read(file, &buf, 8192)) > 0)
+		write(STDOUT_FILENO, &buf, len);
+	return (len);
 }
 
 int	main(int ac, char **av)
@@ -32,7 +33,7 @@ int	main(int ac, char **av)
 	{
 		file = open(av[1], O_RDONLY);
 		if (file == -1)
-			write(2, "Cannot read file.\n", 18);
+			write(STDERR_FILENO, "Cannot read file.\n", 18);
 		else
 		{
 			read = read_file(file);
@@ -40,12 +41,12 @@ int	main(int ac, char **av)
 			if (read == 0)
 				return (0);
 			else
-				write(2, "Cannot read file.\n", 18);
+				write(STDERR_FILENO, "Cannot read file.\n", 18);
 		}
 	}
 	else if (ac < 2)
-		write(2, "File name missing.\n", 19);
+		write(STDERR_FILENO, "File name missing.\n", 19);
 	else
-		write(2, "Too many arguments.\n", 20);
+		write(STDERR_FILENO, "Too many arguments.\n", 20);
 	return (1);
 }
