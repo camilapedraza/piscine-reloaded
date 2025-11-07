@@ -6,7 +6,7 @@
 /*   By: mpedraza <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 15:33:54 by mpedraza          #+#    #+#             */
-/*   Updated: 2025/11/07 16:21:20 by mpedraza         ###   ########.fr       */
+/*   Updated: 2025/11/07 22:08:36 by mpedraza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@ int	ft_count_if(char **tab, int (*f)(char*))
 	int	n;
 
 	n = 0;
-	while (**tab)
+	while (*tab)
 	{
 		if ((*f)(*tab))
 			n++;
